@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>GEFU-IA | Fiscalização Urbanística - Vila Velha</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <section id="auth-screen" class="card auth-card">
+    <h1>SEMDU / GEFU</h1>
+    <p class="subtitle">Acesso Restrito — Vila Velha/ES</p>
+
+    <div class="tabs">
+      <button id="tab-login" class="tab active" type="button">Entrar</button>
+      <button id="tab-register" class="tab" type="button">Solicitar Acesso</button>
+    </div>
+
+    <form id="form-login">
+      <label for="login-email">E-mail</label>
+      <input type="email" id="login-email" required placeholder="seu.email@exemplo.com" />
+
+      <label for="login-password">Senha</label>
+      <input type="password" id="login-password" required placeholder="Sua senha" />
+
+      <button type="submit" class="btn primary full">Entrar</button>
+    </form>
+
+    <form id="form-register" class="hidden">
+      <label for="reg-nome">Nome completo</label>
+      <input type="text" id="reg-nome" required placeholder="Ex.: Sávio Jardim Peçanha" />
+
+      <label for="reg-matricula">Matrícula / Cargo / Setor</label>
+      <input type="text" id="reg-matricula" required placeholder="Ex.: Mat. 907951-3 - Fiscal de Obras - SEMDU/GEFU" />
+
+      <label for="reg-email">E-mail</label>
+      <input type="email" id="reg-email" required placeholder="seu.email@exemplo.com" />
+
+      <label for="reg-password">Criar senha (mín. 6 caracteres)</label>
+      <input type="password" id="reg-password" minlength="6" required placeholder="Crie uma senha" />
+
+      <button type="submit" class="btn primary full">Enviar Solicitação de Acesso</button>
+    </form>
+
+    <p id="auth-msg" class="msg hidden"></p>
+  </section>
+
+  <main id="app-screen" class="container hidden">
+    <header class="topbar">
+      <div>
+        <strong>SEMDU / GEFU — Consulta Cadastral e Normativa</strong>
+        <span class="meta" id="user-info">Usuário: ...</span>
+        <span class="meta" id="bases-status">Carregando bases...</span>
+      </div>
+      <div class="actions">
+        <button id="btn-toggle-config" class="btn secondary" type="button">API Key</button>
+        <button id="btn-toggle-logs" class="btn secondary hidden" type="button">Logs de Uso</button>
+        <button id="btn-logout" class="btn ghost" type="button">Sair</button>
+      </div>
+    </header>
+
+    <section id="logs-panel" class="card hidden">
+      <div class="row space-between">
+        <h2>Últimos Registros de Uso</h2>
+        <button id="btn-refresh-logs" class="btn secondary" type="button">Atualizar</button>
+      </div>
+      <div id="logs-lista" class="articles-box">
+        <p class="muted">Clique em Atualizar para carregar os logs.</p>
+      </div>
+    </section>
+
+    <section id="config-panel" class="card hidden">
+      <h2>Configuração da Gemini API (Local no Navegador)</h2>
+      <p class="hint">Salva apenas neste navegador (<code>localStorage</code>).</p>
+      <div class="row">
+        <input type="password" id="gemini-api-key" placeholder="Cole sua Gemini API Key (AIza...)" />
+        <button id="btn-save-key" class="btn primary" type="button">Salvar Chave</button>
+      </div>
+      <p id="key-status" class="ok hidden"></p>
+    </section>
+
+    <section class="card">
+      <h2>1. Consulta Cadastral de Imóvel (Proprietário / Responsável)</h2>
+      <div class="grid-3">
+        <div>
+          <label for="busca-rua">Logradouro (Rua / Av.)</label>
+          <input type="text" id="busca-rua" placeholder="Ex.: LINHARES ou SANTA LUZIA" />
+        </div>
+        <div>
+          <label for="busca-numero">Número</label>
+          <input type="text" id="busca-numero" placeholder="Ex.: 950 ou 240" />
+        </div>
+        <div>
+          <label for="busca-bairro">Bairro (opcional)</label>
+          <input type="text" id="busca-bairro" placeholder="Ex.: PRAIA DA COSTA" />
+        </div>
+      </div>
+      <div class="row">
+        <button id="btn-buscar-imovel" class="btn primary" type="button">Buscar Imóvel</button>
+        <button id="btn-limpar-imovel" class="btn secondary" type="button">Limpar Endereço</button>
+      </div>
+      <div id="resultado-imovel" class="articles-box mt-12">
+        <p class="muted">Informe o logradouro e o número para localizar o imóvel.</p>
+      </div>
+    </section>
+
+    <section class="card">
+      <h2>2. Relato da Vistoria / Chamado e Peça</h2>
+      <div class="grid-2">
+        <div>
+          <label for="tipo-peca">Tipo de peça a gerar</label>
+          <select id="tipo-peca">
+            <option value="Despacho de Encerramento / Diligência">Despacho de Encerramento / Diligência</option>
+            <option value="Notificação Preliminar">Notificação Preliminar</option>
+            <option value="Auto de Infração / Embargo / Interdição">Auto de Infração / Embargo / Interdição</option>
+          </select>
+        </div>
+        <div>
+          <label for="num-chamado">Nº Chamado / Processo / Referência</label>
+          <input type="text" id="num-chamado" placeholder="Ex.: Chamado 261211D6LE" />
+        </div>
+      </div>
+
+      <label for="relato-campo">Descrição dos fatos constatados</label>
+      <textarea id="relato-campo" rows="4" placeholder="Ex.: demolição de imóvel residencial, poeira e resíduos, ou obra sem tapume..."></textarea>
+
+      <div class="row">
+        <button id="btn-analisar" class="btn primary" type="button">Analisar na Base Legal + Dados do Imóvel</button>
+        <button id="btn-limpar-tudo" class="btn secondary" type="button">Limpar Tudo</button>
+      </div>
+      <p id="app-error" class="error hidden"></p>
+    </section>
+
+    <section class="card">
+      <h2>3. Dispositivos Localizados na Base Normativa</h2>
+      <div id="artigos-encontrados" class="articles-box">
+        <p class="muted">Nenhum dispositivo consultado ainda.</p>
+      </div>
+    </section>
+
+    <section class="card">
+      <div class="row space-between">
+        <h2>4. Enquadramento e Minuta (Fonte Fechada)</h2>
+        <button id="btn-copiar" class="btn secondary" type="button">Copiar Texto</button>
+      </div>
+      <pre id="resultado-ia" class="output-box">Aguardando análise...</pre>
+    </section>
+  </main>
+
+  <script type="module" src="app.js"></script>
+</body>
+</html>
