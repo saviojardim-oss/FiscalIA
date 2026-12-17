@@ -31,7 +31,6 @@ const firebaseConfig = {
   measurementId: "G-X9NBLDZ0C6"
 };
 
-// Opcional: notificação por e-mail para você via EmailJS (gratuito)
 const EMAILJS_CONFIG = {
   enabled: false,
   publicKey: "",
@@ -40,7 +39,11 @@ const EMAILJS_CONFIG = {
 };
 
 const ARQUIVO_LEIS = "./legislacao_vv.json";
-const ARQUIVO_IMOVEIS = "./imoveis_vv.json";
+const ARQUIVOS_IMOVEIS = [
+  "./imoveis_vv_parte1.json",
+  "./imoveis_vv_parte2.json",
+  "./imoveis_vv_parte3.json"
+];
 const GEMINI_KEY_STORAGE = "gefu_gemini_api_key";
 
 const app = initializeApp(firebaseConfig);
@@ -116,12 +119,13 @@ async function carregarBases() {
   }
 
   try {
-    const rIm = await fetch(ARQUIVO_IMOVEIS);
-    if (rIm.ok) {
-      baseImoveis = await rIm.json();
+    const respostas = await Promise.all(ARQUIVOS_IMOVEIS.map((arq) => fetch(arq)));
+    if (respostas.every((r) => r.ok)) {
+      const listas = await Promise.all(respostas.map((r) => r.json()));
+      baseImoveis = listas.flat();
       info.push(`Imóveis: ${baseImoveis.length} registros`);
     } else {
-      info.push("Imóveis: não carregada");
+      info.push("Imóveis: parte não carregada");
     }
   } catch {
     info.push("Imóveis: erro");
