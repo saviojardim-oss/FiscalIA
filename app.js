@@ -22,7 +22,7 @@ import {
 
 // Configuração do projeto FiscalIA (fiscalia-be80d)
 const firebaseConfig = {
-  apiKey: "AIzaSyCWtbmNLFk2k5so5WYLOvVyEt76NEB6WIE",
+  apiKey: "AIzaSyCWtbmNLFk2k5so5WYL0vVyEt76NEB6WIE",
   authDomain: "fiscalia-be80d.firebaseapp.com",
   projectId: "fiscalia-be80d",
   storageBucket: "fiscalia-be80d.firebasestorage.app",
