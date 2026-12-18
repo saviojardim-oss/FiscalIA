@@ -7,55 +7,17 @@
   <link rel="stylesheet" href="style.css" />
 </head>
 <body>
-  <section id="auth-screen" class="card auth-card">
-    <h1>SEMDU / GEFU</h1>
-    <p class="subtitle">Acesso Restrito — Vila Velha/ES</p>
-
-    <div class="tabs">
-      <button id="tab-login" class="tab active" type="button">Entrar</button>
-      <button id="tab-register" class="tab" type="button">Solicitar Acesso</button>
-    </div>
-
-    <form id="form-login">
-      <label for="login-email">E-mail</label>
-      <input type="email" id="login-email" required placeholder="seu.email@exemplo.com" />
-
-      <label for="login-password">Senha</label>
-      <input type="password" id="login-password" required placeholder="Sua senha" />
-
-      <button type="submit" class="btn primary full">Entrar</button>
-    </form>
-
-    <form id="form-register" class="hidden">
-      <label for="reg-nome">Nome completo</label>
-      <input type="text" id="reg-nome" required placeholder="Ex.: Sávio Jardim Peçanha" />
-
-      <label for="reg-matricula">Matrícula / Cargo / Setor</label>
-      <input type="text" id="reg-matricula" required placeholder="Ex.: Mat. 907951-3 - Fiscal de Obras - SEMDU/GEFU" />
-
-      <label for="reg-email">E-mail</label>
-      <input type="email" id="reg-email" required placeholder="seu.email@exemplo.com" />
-
-      <label for="reg-password">Criar senha (mín. 6 caracteres)</label>
-      <input type="password" id="reg-password" minlength="6" required placeholder="Crie uma senha" />
-
-      <button type="submit" class="btn primary full">Enviar Solicitação de Acesso</button>
-    </form>
-
-    <p id="auth-msg" class="msg hidden"></p>
-  </section>
-
-  <main id="app-screen" class="container hidden">
+  <main id="app-screen" class="container">
     <header class="topbar">
       <div>
         <strong>SEMDU / GEFU — Consulta Cadastral e Normativa</strong>
-        <span class="meta" id="user-info">Usuário: ...</span>
+        <span class="meta" id="user-info">Sávio Jardim Peçanha — Matrícula 907951-3 (SEMDU/GEFU)</span>
         <span class="meta" id="bases-status">Carregando bases...</span>
       </div>
       <div class="actions">
         <button id="btn-toggle-config" class="btn secondary" type="button">API Key</button>
-        <button id="btn-toggle-logs" class="btn secondary hidden" type="button">Logs de Uso</button>
-        <button id="btn-logout" class="btn ghost" type="button">Sair</button>
+        <button id="btn-toggle-logs" class="btn secondary" type="button">Logs de Uso</button>
+        <button id="btn-logout" class="btn ghost" type="button">Recarregar</button>
       </div>
     </header>
 
@@ -147,6 +109,6 @@
     </section>
   </main>
 
-  <script type="module" src="app.js"></script>
+  <script type="module" src="app.js?v=20261218"></script>
 </body>
 </html>
