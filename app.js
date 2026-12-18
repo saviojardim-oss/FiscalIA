@@ -68,19 +68,23 @@ async function carregarBases() {
   let info = [];
 
   try {
-    const rLeis = await fetch(ARQUIVO_LEIS);
-    if (rLeis.ok) {
-      baseLeis = await rLeis.json();
-      info.push(`Leis: ${baseLeis.length} itens`);
+    const rLeis = await fetch(`${ARQUIVO_LEIS}?v=${Date.now()}`, { cache: "no-store" });
+    if (!rLeis.ok) {
+      info.push(`Leis: HTTP ${rLeis.status}`);
     } else {
-      info.push("Leis: não carregada");
+      const textoLeis = await rLeis.text();
+      const limpo = textoLeis.replace(/^\uFEFF/, "").trim();
+      baseLeis = JSON.parse(limpo);
+      info.push(`Leis: ${Array.isArray(baseLeis) ? baseLeis.length : 0} itens`);
     }
-  } catch {
-    info.push("Leis: erro");
+  } catch (err) {
+    info.push(`Leis: erro (${err.message})`);
   }
 
   try {
-    const respostas = await Promise.all(ARQUIVOS_IMOVEIS.map((arq) => fetch(arq)));
+    const respostas = await Promise.all(
+      ARQUIVOS_IMOVEIS.map((arq) => fetch(`${arq}?v=${Date.now()}`, { cache: "no-store" }))
+    );
     if (respostas.every((r) => r.ok)) {
       const listas = await Promise.all(respostas.map((r) => r.json()));
       baseImoveis = listas.flat();
@@ -280,7 +284,10 @@ el("btn-buscar-imovel")?.addEventListener("click", async () => {
 
   ultimosImoveisEncontrados = buscarImoveis(rua, numero, bairro);
   renderImoveis(ultimosImoveisEncontrados);
-  await registrarLog("consulta_imovel", `Rua: ${rua} | Nº: ${numero || "*"} | Bairro: ${bairro || "*"} | Qtd: ${ultimosImoveisEncontrados.length}`);
+  await registrarLog(
+    "consulta_imovel",
+    `Rua: ${rua} | Nº: ${numero || "*"} | Bairro: ${bairro || "*"} | Qtd: ${ultimosImoveisEncontrados.length}`
+  );
 });
 
 el("btn-limpar-imovel")?.addEventListener("click", () => {
@@ -318,7 +325,10 @@ el("btn-analisar")?.addEventListener("click", async () => {
   try {
     const texto = await chamarGemini(relato, chamado, tipoPeca, artigos, ultimosImoveisEncontrados);
     el("resultado-ia").textContent = texto;
-    await registrarLog("analise_ia", `Peça: ${tipoPeca} | Rua: ${rua || "-"} Nº ${numero || "-"} | Chamado: ${chamado || "-"}`);
+    await registrarLog(
+      "analise_ia",
+      `Peça: ${tipoPeca} | Rua: ${rua || "-"} Nº ${numero || "-"} | Chamado: ${chamado || "-"}`
+    );
   } catch (err) {
     el("resultado-ia").textContent = "Falha na consulta.";
     el("app-error").textContent = err.message;
